@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+
+        <!--  <link https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjhpdzczYmxqOWUzZDZzb3c1MjQwbnF6NHloZTRucjhoMTdrdTE5MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/i7vpymS7uRIIvPUUlq/giphy.gif> -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fascinate&display=swap"
+            rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon"
+            href="https://media.giphy.com/media/wNk71OcVtOPncxNHVT/giphy.gif"
+            type="image/x-icon">
+        <title>Valentine's Day</title>
+        <style>
+        body {
+            background: #97cdff;
+            background-image: linear-gradient(to right, #fcd4ca , #f48ec3 ,#fc94b3,#f1eec8);
+            font-family: "Fascinate", system-ui ;
+            font-size: 150;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #fff3f3;
+            font-size: 3em;
+            margin-top: 140px;
+        }
+        
+        p {
+            font-family: "Mitr", sans-serif;
+            font-size: 1.6em;
+            font-weight: 400;
+            font-style: normal;
+            color: #cd2e2e;
+
+        }
+        .card {
+        width: 495px;
+        padding: 20px 20px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        margin: 0 auto;
+        backdrop-filter: blur(8px);
+        }
+
+
+        .buttons {
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 20px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.4em;
+            position: relative;
+        }
+
+        #yesBtn {
+            background-color: #3a7ff2;
+            color: #fcf3c4;
+            font-family: "Fascinate", system-ui;
+            z-index: 2;
+        }
+
+        #noBtn {
+            background-color: #f962a0;
+            color: #fcf3c4;
+            font-family: "Fascinate", system-ui;
+            z-index: 1;
+        }
+
+        .gif {
+            margin: 20px 0;
+        }
+
+        .gif1 {
+            margin-top: 20px 0;
+            padding-bottom: -50%;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            color: #ffffff;
+            font-size: 1.3em;
+        }
+    </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Will you be my valentine?🥺</h1>
+            <div class="gif">
+                <img
+                    src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjhpdzczYmxqOWUzZDZzb3c1MjQwbnF6NHloZTRucjhoMTdrdTE5MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/i7vpymS7uRIIvPUUlq/giphy.gif"
+                    alt="Cute gif">
+            </div>
+            <div class="buttons">
+                <button id="yesBtn">Yes🙂‍↕️ </button>
+                <button id="noBtn">No🙂‍↔️</button>
+            </div>
+        </div>
+        <div class="footer">Always <span id="from">Love</span> You Alps 😘 </div>
+
+        <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromParam = urlParams.get('from');
+        const toParam = urlParams.get('to');
+
+        // Update the text if parameters exist
+        if (fromParam) document.getElementById('from').textContent = fromParam;
+        if (toParam) document.getElementById('to').textContent = toParam;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.container');
+        let yesBtnSize = 1;
+        let noBtnSize = 1;
+
+        noBtn.addEventListener('click', () => {
+            yesBtnSize *= 1.25;
+            yesBtn.style.transform = `scale(${yesBtnSize})`;
+            noBtnSize -= 0.1;
+            noBtn.style.transform = `scale(${noBtnSize})`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            container.innerHTML = `
+                <h1>Yaaay! Love You Baby❤️‍🔥</h1>
+                <div class="gif1">
+                    <img src="https://media.giphy.com/media/pbKSEFrEEudOIclaL8/giphy.gif" alt="Love gif">
+                </div>
+                <div class="card">
+                    <p>ถึงแม้ว่าเราจะทะเลาะไม่เข้าใจกันบ่อยแต่เค้ารักเธอและอยากมีเธอในทุกวันไปเรื่อยๆ <br> ปล.ขอyedหน่อย🥺</p>
+                </div>
+            `;
+        });
+    </script>
+    </body>
+</html>
